@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <title>README Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>README Builder</h1>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">🌙</button>
+  </header>
+
+  <main class="app-layout">
+    <!-- Left: form -->
+    <section class="panel panel-form">
+      <h2>Project details</h2>
+      <form id="readme-form">
+  <!-- Template selector row -->
+  <div class="field-group">
+    <label for="template">Template</label>
+    <select id="template" name="template">
+      <option value="">Custom (empty)</option>
+      <option value="web-app">Web App</option>
+      <option value="cli">CLI Tool</option>
+      <option value="library">Library / Package</option>
+    </select>
+  </div>
+
+  <div class="field-group">
+  <label for="githubUser">GitHub user/repo</label>
+  <input type="text" id="githubUser" name="githubUser" placeholder="username/repo-name" />
+</div>
+
+<div class="field-group">
+  <label for="npmPackage">npm package name</label>
+  <input type="text" id="npmPackage" name="npmPackage" placeholder="your-package-name" />
+</div>
+
+<div class="field-group">
+  <label>Badges</label>
+  <div class="badge-checkboxes">
+    <label class="toggle-label">
+      <input type="checkbox" name="badge" value="license" /> License
+    </label>
+    <label class="toggle-label">
+      <input type="checkbox" name="badge" value="stars" /> GitHub Stars
+    </label>
+    <label class="toggle-label">
+      <input type="checkbox" name="badge" value="issues" /> Open Issues
+    </label>
+    <label class="toggle-label">
+      <input type="checkbox" name="badge" value="forks" /> Forks
+    </label>
+    <label class="toggle-label">
+      <input type="checkbox" name="badge" value="npm" /> npm Version
+    </label>
+    <label class="toggle-label">
+      <input type="checkbox" name="badge" value="last-commit" /> Last Commit
+    </label>
+  </div>
+</div>
+
+<hr />
+  <hr />
+
+  <div class="field-group">
+  <label for="toc">Table of Contents</label>
+  <label class="toggle-label">
+    <input type="checkbox" id="toc" name="toc" />
+    Auto-generate TOC
+  </label>
+</div>
+
+<hr />
+
+  <div class="field-group">
+    <label for="projectName">Project name</label>
+    <input type="text" id="projectName" name="projectName" placeholder="My Awesome Project" />
+  </div>
+
+  <div class="field-group">
+    <label for="shortDescription">Short description</label>
+    <input type="text" id="shortDescription" name="shortDescription"
+           placeholder="One line summary of what this project does" />
+  </div>
+
+  <div class="field-group">
+    <label for="longDescription">Longer description</label>
+    <textarea id="longDescription" name="longDescription" rows="4"
+              placeholder="A few sentences about your project..."></textarea>
+  </div>
+
+  <hr />
+
+  <div class="field-group">
+    <label for="features">Features (one per line)</label>
+    <textarea id="features" name="features" rows="4"
+              placeholder="Fast and lightweight&#10;Easy to configure&#10;Zero dependencies"></textarea>
+  </div>
+
+  <div class="field-group">
+    <label for="installation">Installation steps (one per line)</label>
+    <textarea id="installation" name="installation" rows="4"
+              placeholder="Clone the repo&#10;npm install&#10;npm run dev"></textarea>
+  </div>
+
+  <div class="field-group">
+    <label for="usage">Usage examples (markdown allowed)</label>
+    <textarea id="usage" name="usage" rows="6"
+              placeholder="```bash&#10;npm run start&#10;```"></textarea>
+  </div>
+
+  <hr />
+
+  <div class="field-group">
+    <label for="techStack">Tech stack (comma-separated)</label>
+    <input type="text" id="techStack" name="techStack"
+           placeholder="TypeScript, React, Vite" />
+  </div>
+
+  <div class="field-group">
+    <label for="license">License</label>
+    <select id="license" name="license">
+      <option value="">None</option>
+      <option value="MIT">MIT</option>
+      <option value="Apache-2.0">Apache 2.0</option>
+      <option value="GPL-3.0">GPL 3.0</option>
+    </select>
+  </div>
+
+  <div class="field-group">
+    <label for="contributing">Contributing (optional)</label>
+    <textarea id="contributing" name="contributing" rows="3"
+              placeholder="Describe how others can contribute..."></textarea>
+  </div>
+
+  <div class="field-group">
+    <label for="roadmap">Roadmap (optional, one item per line)</label>
+    <textarea id="roadmap" name="roadmap" rows="3"
+              placeholder="[ ] Add dark mode&#10;[ ] Add tests"></textarea>
+  </div>
+</form>
+    </section>
+
+    <!-- Right: preview -->
+    <section class="panel panel-preview">
+      <div class="preview-header">
+        <h2>README preview</h2>
+        <div class="preview-actions">
+          <button type="button" id="copy-markdown">Copy Markdown</button>
+          <button type="button" id="download-markdown">Download README.md</button>
+        </div>
+      </div>
+      <div class="preview-tabs">
+        <button type="button" data-tab="rendered" class="tab active">Rendered</button>
+        <button type="button" data-tab="raw" class="tab">Raw Markdown</button>
+      </div>
+      <div class="preview-body">
+        <article id="preview-rendered" class="preview-pane active">
+          <p>Start filling the form to see the README preview here.</p>
+        </article>
+        <pre id="preview-raw" class="preview-pane"><code></code></pre>
+      </div>
+    </section>
+  </main>
+
+     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
